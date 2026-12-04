@@ -18,7 +18,7 @@
       "id": 3,
       "name": "Laranja",
       "description": "Suculenta, rica em vitamina C",
-      "price": 5.0,
+      "price": 5,
       "category": "cítrica"
     },
     {
@@ -32,7 +32,7 @@
       "id": 5,
       "name": "Morango",
       "description": "Perfumado, ótimo para sobremesas",
-      "price": 15.0,
+      "price": 15,
       "category": "temperada"
     },
     {
@@ -53,7 +53,7 @@
       "id": 8,
       "name": "Uva",
       "description": "Sem caroço, excelente para lanches",
-      "price": 18.0,
+      "price": 18,
       "category": "temperada"
     }
   ]
