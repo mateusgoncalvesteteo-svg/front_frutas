@@ -1,56 +1,56 @@
 {
   "frutas": [
     {
-      "id": "1",
+      "id": 1,
       "name": "Maçã",
       "description": "Crocante e doce, rica em fibras",
       "price": 8.5,
       "category": "temperada"
     },
     {
-      "id": "2",
+      "id": 2,
       "name": "Banana",
       "description": "Fonte natural de potássio, ideal para o café da manhã",
       "price": 6.9,
       "category": "tropical"
     },
     {
-      "id": "3",
+      "id": 3,
       "name": "Laranja",
       "description": "Suculenta, rica em vitamina C",
       "price": 5,
       "category": "cítrica"
     },
     {
-      "id": "4",
+      "id": 4,
       "name": "Manga",
       "description": "Polpa doce e suculenta, muito apreciada no verão",
       "price": 9.9,
       "category": "tropical"
     },
     {
-      "id": "5",
+      "id": 5,
       "name": "Morango",
       "description": "Perfumado, ótimo para sobremesas",
       "price": 15,
       "category": "temperada"
     },
     {
-      "id": "6",
+      "id": 6,
       "name": "Limão",
       "description": "Ácido, usado em sucos, temperos e drinks",
       "price": 4.5,
       "category": "cítrica"
     },
     {
-      "id": "7",
+      "id": 7,
       "name": "Abacaxi",
       "description": "Doce e refrescante, com casca espinhosa",
       "price": 7.5,
       "category": "tropical"
     },
     {
-      "id": "8",
+      "id": 8,
       "name": "Uva",
       "description": "Sem caroço, excelente para lanches",
       "price": 18,
