@@ -20,4 +20,19 @@ export class FrutasService {
   getOne(id: number): Observable<Fruta> {
     return this.http.get<Fruta>(`${this.API_URL}/${id}`);
   }
+
+  // POST /frutas
+  create(fruta: Fruta): Observable<Fruta> {
+    return this.http.post<Fruta>(this.API_URL, fruta);
+  }
+
+  // PUT /frutas/:id
+  update(id: number, fruta: Fruta): Observable<Fruta> {
+    return this.http.put<Fruta>(`${this.API_URL}/${id}`, fruta);
+  }
+
+  // DELETE /frutas/:id
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.API_URL}/${id}`);
+  }
 }
