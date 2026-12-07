@@ -2,16 +2,38 @@
   <p>Carregando frutas...</p>
 }
 
+<div style="display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap;">
+  <mat-form-field appearance="outline">
+    <mat-label>Buscar por nome</mat-label>
+    <input
+      matInput
+      [value]="filtroNome"
+      (input)="onFiltroNomeChange($any($event.target).value)"
+      placeholder="Ex.: Manga"
+    />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Categoria</mat-label>
+    <input
+      matInput
+      [value]="filtroCategoria"
+      (input)="onFiltroCategoriaChange($any($event.target).value)"
+      placeholder="Ex.: Tropical"
+    />
+  </mat-form-field>
+</div>
+
 <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z2" style="width: 100%">
 
   <ng-container matColumnDef="name">
     <th mat-header-cell *matHeaderCellDef mat-sort-header>Nome</th>
-    <td mat-cell *matCellDef="let f">{{ f.name }}</td>
+    <td mat-cell *matCellDef="let f">{{ f.name | uppercase }}</td>
   </ng-container>
 
   <ng-container matColumnDef="category">
     <th mat-header-cell *matHeaderCellDef mat-sort-header>Categoria</th>
-    <td mat-cell *matCellDef="let f">{{ f.category }}</td>
+    <td mat-cell *matCellDef="let f">{{ f.category | uppercase }}</td>
   </ng-container>
 
   <ng-container matColumnDef="price">
