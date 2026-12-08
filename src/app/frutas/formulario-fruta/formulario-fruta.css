@@ -1,0 +1,11 @@
+.formulario {
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+}
+
+.acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

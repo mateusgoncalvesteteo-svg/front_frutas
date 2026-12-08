@@ -1,7 +1,12 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Fruta } from '../models/fruta';
+
+export interface FiltrosFrutas {
+  name?: string;
+  category?: string;
+}
 
 @Injectable({
   providedIn: 'root'
@@ -11,9 +16,18 @@ export class FrutasService {
 
   constructor(private http: HttpClient) {}
 
-  // GET /frutas
-  list(): Observable<Fruta[]> {
-    return this.http.get<Fruta[]>(this.API_URL);
+  // GET /frutas?name_like=...&category_like=...
+  list(filtros: FiltrosFrutas = {}): Observable<Fruta[]> {
+    let params = new HttpParams();
+
+    if (filtros.name?.trim()) {
+      params = params.set('name_like', filtros.name.trim());
+    }
+    if (filtros.category?.trim()) {
+      params = params.set('category_like', filtros.category.trim());
+    }
+
+    return this.http.get<Fruta[]>(this.API_URL, { params });
   }
 
   // GET /frutas/:id
@@ -21,8 +35,8 @@ export class FrutasService {
     return this.http.get<Fruta>(`${this.API_URL}/${id}`);
   }
 
-  // POST /frutas
-  create(fruta: Fruta): Observable<Fruta> {
+  // POST /frutas (o id é gerado pelo json-server)
+  create(fruta: Omit<Fruta, 'id'>): Observable<Fruta> {
     return this.http.post<Fruta>(this.API_URL, fruta);
   }
 
