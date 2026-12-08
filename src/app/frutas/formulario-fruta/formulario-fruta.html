@@ -1,4 +1,4 @@
-<h2>Nova fruta</h2>
+<h2>{{ frutaId !== null ? 'Editar fruta' : 'Nova fruta' }}</h2>
 
 <form [formGroup]="form" (ngSubmit)="salvar()" class="formulario">
 

@@ -1,12 +1,13 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FrutasService } from '../../services/frutas.service';
+import { Fruta } from '../../models/fruta';
 
 @Component({
   selector: 'app-formulario-fruta',
@@ -21,13 +22,16 @@ import { FrutasService } from '../../services/frutas.service';
   templateUrl: './formulario-fruta.html',
   styleUrl: './formulario-fruta.css',
 })
-export class FormularioFruta {
+export class FormularioFruta implements OnInit {
   private fb = inject(NonNullableFormBuilder);
   private frutasService = inject(FrutasService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
   private snackBar = inject(MatSnackBar);
 
   salvando = false;
+  carregandoEdicao = false;
+  frutaId: number | null = null;
 
   form = this.fb.group({
     name: ['', Validators.required],
@@ -36,6 +40,43 @@ export class FormularioFruta {
     category: ['', Validators.required],
   });
 
+  ngOnInit() {
+    const idParam = this.route.snapshot.paramMap.get('id');
+    if (idParam) {
+      const id = Number(idParam);
+      if (!Number.isNaN(id)) {
+        this.frutaId = id;
+        this.carregarFruta(id);
+      }
+    }
+  }
+
+  private carregarFruta(id: number) {
+    this.carregandoEdicao = true;
+    this.form.disable();
+
+    this.frutasService.getOne(id).subscribe({
+      next: (fruta) => {
+        this.form.patchValue({
+          name: fruta.name,
+          description: fruta.description,
+          price: fruta.price,
+          category: fruta.category,
+        });
+        this.form.enable();
+        this.carregandoEdicao = false;
+      },
+      error: () => {
+        this.form.enable();
+        this.carregandoEdicao = false;
+        this.snackBar.open('Não foi possível carregar a fruta para edição.', 'Fechar', {
+          duration: 3000,
+        });
+        this.router.navigate(['/']);
+      },
+    });
+  }
+
   salvar() {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
@@ -43,8 +84,28 @@ export class FormularioFruta {
     }
 
     this.salvando = true;
+    const dadosForm = this.form.getRawValue();
 
-    this.frutasService.create(this.form.getRawValue()).subscribe({
+    if (this.frutaId !== null) {
+      const frutaAtualizada: Fruta = {
+        id: this.frutaId,
+        ...dadosForm,
+      };
+
+      this.frutasService.update(this.frutaId, frutaAtualizada).subscribe({
+        next: () => {
+          this.snackBar.open('Fruta atualizada!', 'Fechar', { duration: 3000 });
+          this.router.navigate(['/']);
+        },
+        error: () => {
+          this.salvando = false;
+          this.snackBar.open('Não foi possível atualizar a fruta.', 'Fechar', { duration: 3000 });
+        },
+      });
+      return;
+    }
+
+    this.frutasService.create(dadosForm as Fruta).subscribe({
       next: () => {
         this.snackBar.open('Fruta cadastrada!', 'Fechar', { duration: 3000 });
         this.router.navigate(['/']);
