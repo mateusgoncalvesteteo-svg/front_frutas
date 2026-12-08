@@ -5,4 +5,5 @@ import { FormularioFruta } from './frutas/formulario-fruta/formulario-fruta';
 export const routes: Routes = [
   { path: '', component: ListaFrutas },
   { path: 'frutas/nova', component: FormularioFruta },
+  { path: 'frutas/:id/editar', component: FormularioFruta },
 ];
