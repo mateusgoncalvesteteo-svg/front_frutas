@@ -77,6 +77,30 @@ Mantenha os dois terminais abertos enquanto estiver usando a aplicação. Se a A
 - **Editar:** clique no ícone de lápis na linha da fruta, altere os dados e clique em "Salvar".
 - **Excluir:** clique no ícone de lixeira. Na janela de confirmação, escolha "Excluir" para remover ou "Cancelar" para manter a fruta.
 
+## Telas
+
+### Listagem e busca
+
+![Listagem de frutas](imagens/inicio.jpeg)
+
+![Busca por nome e categoria](imagens/busca.jpeg)
+
+### Cadastro e edição
+
+![Formulário de cadastro](imagens/cadastro.jpeg)
+
+![Formulário de edição](imagens/edicao.jpeg)
+
+### Exclusão e feedback
+
+![Confirmação de exclusão](imagens/excluir.jpeg)
+
+![Mensagem de atualização](imagens/mensagem.jpeg)
+
+### Responsividade
+
+![Layout em celular](imagens/celular.jpeg)
+
 ## Endpoints da API
 
 | Método | Rota | Descrição |
