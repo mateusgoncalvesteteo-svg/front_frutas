@@ -1,0 +1,10 @@
+<h2 mat-dialog-title>Excluir fruta</h2>
+
+<mat-dialog-content>
+  Tem certeza que deseja excluir <strong>{{ dados.nome }}</strong>? Essa ação não pode ser desfeita.
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="dialogRef.close(false)">Cancelar</button>
+  <button mat-raised-button color="warn" (click)="dialogRef.close(true)">Excluir</button>
+</mat-dialog-actions>

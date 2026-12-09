@@ -7,11 +7,13 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CurrencyPipe, UpperCasePipe } from '@angular/common';
-import { Subject, debounceTime } from 'rxjs';
+import { Subject, debounceTime, filter, switchMap } from 'rxjs';
 import { FrutasService } from '../../services/frutas.service';
 import { Fruta } from '../../models/fruta';
+import { ConfirmarExclusao } from '../confirmar-exclusao/confirmar-exclusao';
 
 @Component({
   selector: 'app-lista-frutas',
@@ -34,6 +36,7 @@ import { Fruta } from '../../models/fruta';
 export class ListaFrutas implements OnInit, AfterViewInit {
   private frutasService = inject(FrutasService);
   private snackBar = inject(MatSnackBar);
+  private dialog = inject(MatDialog);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
 
@@ -51,10 +54,9 @@ export class ListaFrutas implements OnInit, AfterViewInit {
   @ViewChild(MatSort) sort!: MatSort;
 
   ngOnInit() {
-    // Depois de 300 ms sem digitar, atualiza a URL com os filtros atuais.
+    // Depois de 300 ms sem digitar, atualiza a URL da lista com os filtros atuais.
     this.busca$.pipe(debounceTime(300)).subscribe(() => {
-      this.router.navigate([], {
-        relativeTo: this.route,
+      this.router.navigate(['/'], {
         queryParams: {
           name: this.filtroNome || null,
           category: this.filtroCategoria || null,
@@ -100,14 +102,25 @@ export class ListaFrutas implements OnInit, AfterViewInit {
     this.busca$.next();
   }
 
+  // Abre o diálogo de confirmação. Só exclui se a pessoa confirmar.
   excluir(fruta: Fruta) {
-    this.frutasService.delete(fruta.id).subscribe({
-      next: () => {
-        this.dataSource.data = this.dataSource.data.filter((f) => f.id !== fruta.id);
-        this.mostrar(`${fruta.name} removida.`);
-      },
-      error: () => this.mostrar('Não foi possível remover a fruta.'),
-    });
+    this.dialog
+      .open(ConfirmarExclusao, {
+        data: { nome: fruta.name },
+        width: '360px',
+      })
+      .afterClosed()
+      .pipe(
+        filter((confirmado) => confirmado === true),
+        switchMap(() => this.frutasService.delete(fruta.id)),
+      )
+      .subscribe({
+        next: () => {
+          this.dataSource.data = this.dataSource.data.filter((f) => f.id !== fruta.id);
+          this.mostrar(`${fruta.name} removida.`);
+        },
+        error: () => this.mostrar('Não foi possível remover a fruta.'),
+      });
   }
 
   private mostrar(mensagem: string) {
