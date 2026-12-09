@@ -143,6 +143,10 @@ src/app/
 └── app.ts                        # componente raiz, com a barra superior
 ```
 
+## Documentação
+
+A documentação completa do projeto, com requisitos, modelo de dados, endpoints e roteiro de trabalho, está em [docs/documentacao-projeto-frutas.docx](docs/documentacao-projeto-frutas.docx).
+
 ## Testes
 
 Os testes foram feitos manualmente, com o navegador aberto e o terminal da API acompanhando as requisições. Cada requisito foi verificado com uma ação na interface e a resposta correspondente no terminal:
