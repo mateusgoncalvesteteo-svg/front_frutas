@@ -2,10 +2,27 @@
   display: flex;
   flex-direction: column;
   max-width: 480px;
+  gap: 8px;
 }
 
 .acoes {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .formulario {
+    max-width: 100%;
+  }
+
+  .acoes {
+    flex-direction: column-reverse;
+  }
+
+  .acoes a,
+  .acoes button {
+    width: 100%;
+  }
 }

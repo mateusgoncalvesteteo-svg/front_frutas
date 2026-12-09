@@ -1,0 +1,35 @@
+.filtros {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.tabela-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 84px;
+}
+
+.tabela-frutas {
+  width: 100%;
+  min-width: 480px;
+}
+
+.fab-adicionar {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 20;
+}
+
+@media (max-width: 600px) {
+  .filtros mat-form-field {
+    width: 100%;
+  }
+
+  .fab-adicionar {
+    right: 16px;
+    bottom: 16px;
+  }
+}
