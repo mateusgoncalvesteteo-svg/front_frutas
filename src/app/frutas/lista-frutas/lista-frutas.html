@@ -24,6 +24,19 @@
   </mat-form-field>
 </div>
 
+<div class="colunas">
+  @for (opcao of colunasOpcoes; track opcao.id) {
+    <mat-checkbox
+      [checked]="colunasVisiveis.has(opcao.id)"
+      (change)="alternarColuna(opcao.id, $event.checked)"
+    >
+      {{ opcao.label }}
+    </mat-checkbox>
+  }
+</div>
+
+<a mat-raised-button color="primary" routerLink="/frutas/nova">Nova fruta</a>
+
 <div class="tabela-wrapper">
   <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z2 tabela-frutas">
 

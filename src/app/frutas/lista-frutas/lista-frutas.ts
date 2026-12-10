@@ -3,6 +3,7 @@ import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -22,6 +23,7 @@ import { ConfirmarExclusao } from '../confirmar-exclusao/confirmar-exclusao';
     MatPaginatorModule,
     MatSortModule,
     MatButtonModule,
+    MatCheckboxModule,
     MatIconModule,
     MatSnackBarModule,
     MatFormFieldModule,
@@ -43,7 +45,19 @@ export class ListaFrutas implements OnInit, AfterViewInit {
   // Avisa que o usuário mexeu em um filtro. O debounce espera a pessoa parar de digitar.
   private busca$ = new Subject<void>();
 
-  displayedColumns = ['name', 'category', 'price', 'acoes'];
+  // Colunas que podem ser mostradas ou ocultadas, na ordem em que aparecem na tabela.
+  readonly colunasOpcoes = [
+    { id: 'name', label: 'Nome' },
+    { id: 'category', label: 'Categoria' },
+    { id: 'price', label: 'Preço' },
+  ];
+
+  // Colunas marcadas no menu. Começam com todas visíveis.
+  colunasVisiveis = new Set<string>(['name', 'category', 'price']);
+
+  // Lista usada pela tabela: as colunas visíveis, seguidas da coluna de ações, que é sempre exibida.
+  displayedColumns: string[] = ['name', 'category', 'price', 'acoes'];
+
   dataSource = new MatTableDataSource<Fruta>([]);
   carregando = signal(true);
 
@@ -100,6 +114,20 @@ export class ListaFrutas implements OnInit, AfterViewInit {
   onFiltroCategoriaChange(valor: string) {
     this.filtroCategoria = valor;
     this.busca$.next();
+  }
+
+  // Mostra ou oculta uma coluna e recalcula a lista usada pela tabela.
+  alternarColuna(id: string, marcado: boolean) {
+    if (marcado) {
+      this.colunasVisiveis.add(id);
+    } else {
+      this.colunasVisiveis.delete(id);
+    }
+
+    this.displayedColumns = [
+      ...this.colunasOpcoes.map((c) => c.id).filter((id) => this.colunasVisiveis.has(id)),
+      'acoes',
+    ];
   }
 
   // Abre o diálogo de confirmação. Só exclui se a pessoa confirmar.

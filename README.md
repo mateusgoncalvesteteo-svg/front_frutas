@@ -22,6 +22,7 @@ Trabalho final da disciplina Programação Visual e Autoria Web (Unidade 3: Proj
 ## Funcionalidades
 
 - **Listagem:** tabela com nome, categoria e preço, com paginação e ordenação por coluna.
+- **Colunas dinâmicas:** checkboxes acima da tabela mostram ou ocultam as colunas nome, categoria e preço.
 - **Busca e filtros:** busca por nome e filtro por categoria, com os filtros refletidos na URL.
 - **Cadastro:** formulário com validação de campos obrigatórios e preço mínimo zero, que redireciona para a lista após salvar.
 - **Edição:** formulário pré-preenchido com os dados da fruta, salvo com `PUT`.
@@ -73,6 +74,7 @@ Mantenha os dois terminais abertos enquanto estiver usando a aplicação. Se a A
 ## Como usar
 
 - **Buscar:** digite no campo "Buscar por nome" ou "Categoria". A lista atualiza sozinha depois de alguns instantes sem digitar.
+- **Mostrar colunas:** marque ou desmarque os checkboxes "Nome", "Categoria" e "Preço" acima da tabela. A coluna de ações fica sempre visível.
 - **Cadastrar:** clique no botão `+` no canto inferior direito, preencha nome, descrição, preço e categoria, e clique em "Salvar".
 - **Editar:** clique no ícone de lápis na linha da fruta, altere os dados e clique em "Salvar".
 - **Excluir:** clique no ícone de lixeira. Na janela de confirmação, escolha "Excluir" para remover ou "Cancelar" para manter a fruta.
@@ -84,6 +86,8 @@ Mantenha os dois terminais abertos enquanto estiver usando a aplicação. Se a A
 ![Listagem de frutas](imagens/inicio.jpeg)
 
 ![Busca por nome e categoria](imagens/busca.jpeg)
+
+![Colunas dinâmicas na listagem](imagens/filtro.jpeg)
 
 ### Cadastro e edição
 
@@ -135,7 +139,7 @@ src/app/
 ├── services/
 │   └── frutas.service.ts         # chamadas HTTP (list, getOne, create, update, delete)
 ├── frutas/
-│   ├── lista-frutas/             # listagem, busca, paginação e ações
+│   ├── lista-frutas/             # listagem, busca, paginação, colunas e ações
 │   ├── formulario-fruta/         # criação e edição
 │   └── confirmar-exclusao/       # diálogo de confirmação
 ├── app.config.ts                 # configuração (router, HttpClient, animações)
@@ -160,3 +164,4 @@ Os testes foram feitos manualmente, com o navegador aberto e o terminal da API a
 | RF05 | Editar uma fruta e salvar | `PUT /frutas/:id 200` |
 | RF06 | Excluir e confirmar | `DELETE /frutas/:id 200` (só após confirmar) |
 | RF07 | Salvar, excluir e parar a API | Mensagens de sucesso ou erro na tela |
+| Extra | Marcar e desmarcar colunas | Coluna some e volta, sem nova requisição |
