@@ -83,9 +83,7 @@ Mantenha os dois terminais abertos enquanto estiver usando a aplicação. Se a A
 
 ### Listagem e busca
 
-![Listagem de frutas](imagens/inicio.jpeg)
-
-![Busca por nome e categoria](imagens/busca.jpeg)
+![Busca por nome e categoria](imagens/busca1.jpeg)
 
 ![Colunas dinâmicas na listagem](imagens/filtro.jpeg)
 
@@ -99,11 +97,11 @@ Mantenha os dois terminais abertos enquanto estiver usando a aplicação. Se a A
 
 ![Confirmação de exclusão](imagens/excluir.jpeg)
 
-![Mensagem de atualização](imagens/mensagem.jpeg)
+![Mensagem de atualização](imagens/mensagem1.jpeg)
 
 ### Responsividade
 
-![Layout em celular](imagens/celular.jpeg)
+![Layout em celular](imagens/celular1.jpeg)
 
 ## Endpoints da API
 
