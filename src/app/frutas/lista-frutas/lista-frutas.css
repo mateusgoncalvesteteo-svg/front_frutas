@@ -23,6 +23,13 @@
   z-index: 20;
 }
 
+.colunas {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
 @media (max-width: 600px) {
   .filtros mat-form-field {
     width: 100%;
