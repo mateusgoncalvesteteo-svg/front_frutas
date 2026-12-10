@@ -163,3 +163,5 @@ Os testes foram feitos manualmente, com o navegador aberto e o terminal da API a
 | RF06 | Excluir e confirmar | `DELETE /frutas/:id 200` (só após confirmar) |
 | RF07 | Salvar, excluir e parar a API | Mensagens de sucesso ou erro na tela |
 | Extra | Marcar e desmarcar colunas | Coluna some e volta, sem nova requisição |
+
+[Vídeo de apresentação](https://youtu.be/g64p4Aq7snw)
